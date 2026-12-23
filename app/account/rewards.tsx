@@ -25,6 +25,7 @@ import * as Haptics from 'expo-haptics';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import RequireSignIn from '../../components/RequireSignIn';
+import MysteryBoxEntry from '../../components/MysteryBoxEntry';
 import { DailyStreakCard } from '../../components/DailyStreakCard';
 import { DailyRewardsCalendar } from '../../components/DailyRewardsCalendar';
 import { VipStatusCard } from '../../components/VipStatusCard';
@@ -532,6 +533,7 @@ function RewardsContent() {
 
         <DailyStreakCard />
         <DailyRewardsCalendar />
+        <MysteryBoxEntry />
         <VipStatusCard
           qualifyingSpendUsd={qualifyingSpend}
           formatMoney={(value) => formatMoney?.(convertPrice?.(value, BASE_CURRENCY, selectedCurrency) ?? value, selectedCurrency) || `$${Number(value).toFixed(2)}`}
