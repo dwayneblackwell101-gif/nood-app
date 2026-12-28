@@ -1,5 +1,5 @@
 import { useEffect, useRef, memo } from 'react';
-import { BackHandler, StyleSheet, Text, View } from 'react-native';
+import { BackHandler, Platform, StyleSheet, Text, View } from 'react-native';
 import { PlatformPressable } from '@react-navigation/elements';
 import { useNavigationState } from '@react-navigation/native';
 import { Tabs, usePathname, useRouter } from 'expo-router';
@@ -57,7 +57,11 @@ const RainbowDealsIcon = memo(function RainbowDealsIcon({ size }: { size: number
 
   return (
     <Animated.View style={containerStyle}>
-      <AnimatedIonicons name="pricetag" size={size} style={iconColorStyle} />
+      {Platform.OS === 'web' ? (
+        <Ionicons name="pricetag" size={size} color="#ff6a00" />
+      ) : (
+        <AnimatedIonicons name="pricetag" size={size} style={iconColorStyle} />
+      )}
     </Animated.View>
   );
 });
