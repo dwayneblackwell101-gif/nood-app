@@ -12,6 +12,7 @@
       "supportsTablet": true,
       "bundleIdentifier": "com.noodcaribbean.app",
       "infoPlist": {
+        "NSMicrophoneUsageDescription": "NOOD uses your microphone when you join a support call.",
         "NSCameraUsageDescription": "NOOD uses the camera for AR try-on and visual product search.",
         "NSPhotoLibraryUsageDescription": "NOOD uses your photo library to save try-on photos and search products by image.",
         "NSPhotoLibraryAddUsageDescription": "NOOD saves your try-on photos to your camera roll.",
@@ -51,6 +52,7 @@
       "permissions": [
         "android.permission.CAMERA",
         "android.permission.RECORD_AUDIO",
+        "android.permission.MODIFY_AUDIO_SETTINGS",
         "android.permission.READ_MEDIA_IMAGES",
         "android.permission.READ_EXTERNAL_STORAGE"
       ]

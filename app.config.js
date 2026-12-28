@@ -1,3 +1,6 @@
+/* global __dirname */
+const fs = require('node:fs');
+const path = require('node:path');
 const appJson = require('./app.json');
 
 const isDevClientBuild =
@@ -6,6 +9,8 @@ const isDevClientBuild =
 
 /** @type {import('expo/config').ConfigContext} */
 module.exports = ({ config }) => {
+  const googleServicesFile = process.env.GOOGLE_SERVICES_JSON || config.android?.googleServicesFile ||
+    ['./google-services.json', './android/app/google-services.json'].find(file => fs.existsSync(path.resolve(__dirname, file)));
   const appName = appJson.expo.name;
   const baseAndroidPermissions = appJson.expo.android?.permissions || [];
   const androidPermissions = [
@@ -24,11 +29,10 @@ module.exports = ({ config }) => {
       ...appJson.expo.android,
       ...config.android,
       permissions: androidPermissions,
-      googleServicesFile: './android/app/google-services.json',
+      ...(googleServicesFile ? { googleServicesFile } : {}),
     },
     plugins: [
-      ...(appJson.expo.plugins || []),
-      ...(config.plugins || []),
+      ...(config.plugins || appJson.expo.plugins || []),
       [
         './plugins/withAndroidManifestFixes',
         {

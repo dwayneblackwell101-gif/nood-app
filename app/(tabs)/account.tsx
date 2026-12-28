@@ -912,7 +912,7 @@ export default function AccountScreen() {
           <MenuRow
             icon="chatbubble-ellipses-outline"
             title="Help & Support"
-            subtitle="Chat with MooseDesk support"
+            subtitle="Talk to Khiel or request a call"
             onPress={() => router.push('/account/support' as any)}
           />
           <MenuRow

@@ -34,7 +34,7 @@ export default function MessagesScreen() {
     {
       id: '2',
       title: 'Customer support',
-      subtitle: 'Open live MooseDesk support and chat with your team.',
+      subtitle: 'Ask Khiel a question or request a support call.',
       time: 'Today',
       action: 'support',
     },
@@ -65,7 +65,7 @@ export default function MessagesScreen() {
         <View style={styles.heroCard}>
           <Text style={styles.big}>Support and updates</Text>
           <Text style={styles.text}>
-            Open live MooseDesk support or check order updates from your account.
+            Talk to Khiel or check order updates from your account.
           </Text>
         </View>
 

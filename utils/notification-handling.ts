@@ -54,6 +54,7 @@ const ALLOWED_STATIC_ROUTES = new Set([
   '/modal',
   '/flash-sale',
   '/account/rewards',
+  '/account/special-reward-challenge',
   '/account/orders',
   '/account/tracking',
   '/account/updates',
@@ -279,11 +280,11 @@ export function notificationToRoute(data: NoodNotificationData): {
   }
 
   // Referrals / loyalty.
+  if (type === 'referral-qualified') return { pathname: '/account/special-reward-challenge' };
   if (
     [
       'referral-invite',
       'referral-joined',
-      'referral-qualified',
       'referral-reward',
       'vip-tier-up',
       'loyalty-milestone',
